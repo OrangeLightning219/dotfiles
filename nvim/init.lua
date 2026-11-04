@@ -52,6 +52,13 @@ require('rose-pine').setup({
 
 vim.cmd('colorscheme rose-pine')
 
+local region_bg = '#595296'
+vim.api.nvim_set_hl(0, "RegionFoldIcon", { fg = pallete.gold, bg = region_bg, bold = true })
+vim.api.nvim_set_hl(0, "RegionFoldTitle", { fg = pallete.foam, bg = region_bg, bold = true })
+vim.api.nvim_set_hl(0, "RegionFoldMeta", { fg = pallete.iris, bg = region_bg, italic = true, })
+vim.api.nvim_set_hl(0, "Folded", { bg = region_bg })
+vim.api.nvim_set_hl(0, "RegionFoldBackground", {link = "Folded"})
+
 -- =================================================================================
 -- vim.lsp.set_log_level("debug")
 
@@ -128,7 +135,8 @@ vim.api.nvim_create_autocmd('User', { pattern = 'TSUpdate',
         require('nvim-treesitter.parsers').jai = {
             install_info = {
                 url = "https://github.com/OrangeLightning219/tree-sitter-jai",
-                branch = "less_broken",
+                branch = "master",
+                -- branch = "less_broken",
             },
         }
 
