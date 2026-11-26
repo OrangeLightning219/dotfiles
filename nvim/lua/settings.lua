@@ -49,7 +49,7 @@ vim.opt.foldmethod = "marker"
 vim.opt.foldmarker = "#region,#endregion"
 vim.opt.foldenable = true
 vim.opt.foldlevel = 99
-vim.opt.foldlevelstart = 99
+vim.opt.foldlevelstart = -1
 vim.opt.fillchars:append({fold = " "})
 vim.opt.foldtext = "v:lua.make_folded_header()"
 
@@ -264,6 +264,7 @@ local function parse_regions(buf, tick)
                 row = row - 1,
                 title = title ~= "" and title or "Region",
                 line = line,
+                finished = false,
             }
 
         elseif line:match("^%s*//%s*#endregion%s*$") then

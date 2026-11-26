@@ -86,7 +86,8 @@ vim.diagnostic.config({
 })
 
 -- =================================================================================
-require("blink.cmp").setup({
+local cmp = require("blink.cmp")
+cmp.setup({
     keymap = {
         preset = "none",
         ["<Tab>"] = { "select_next", "fallback" },
@@ -113,7 +114,15 @@ require("blink.cmp").setup({
         enabled = true,
         keymap = { 
             preset = "inherit",
-            ["<Enter>"] = { "accept_and_enter", "fallback" },
+            -- ["<Enter>"] = { "accept_and_enter", "fallback" },
+            ["<Enter>"] = { "fallback" },
+            -- ["<Enter>"] = { function ()
+            --     local cmd_type = vim.fn.getcmdtype()
+            --     if cmd_type == "/" or cmd_type == "?" then
+            --         return false
+            --     end
+            --     return cmp.accept_and_enter()
+            -- end, "fallback" },
         },
         sources = { "buffer", "cmdline" },
         completion = {
@@ -122,7 +131,13 @@ require("blink.cmp").setup({
         }
     },
 
-    sources = { default = { "buffer", "path" } },
+    sources = { 
+        default = { "buffer", "path" },
+        providers = { buffer = { opts = {
+            max_async_buffer_size = 1000000,
+            max_total_buffer_size = 2000000
+        }}}
+    },
     fuzzy = { implementation = "rust" }
 })
 
@@ -205,6 +220,12 @@ require("nvim-treesitter.config").setup({
           },
     },
 })
+
+require("vim.treesitter.query").set(
+	"markdown",
+	"highlights",
+	"(fenced_code_block_delimiter) @punctuation.delimiter"
+)
 
 local ts_repeat_move = require "nvim-treesitter-textobjects.repeatable_move"
 vim.keymap.set({ "n", "x", "o" }, ";", ts_repeat_move.repeat_last_move_next)
