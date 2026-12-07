@@ -14,7 +14,7 @@ vim.opt.rtp:prepend(lazypath)
 plugins = {
     "nvim-treesitter/nvim-treesitter",
     "nvim-treesitter/nvim-treesitter-context",
-    "nvim-treesitter/nvim-treesitter-textobjects",
+    -- "nvim-treesitter/nvim-treesitter-textobjects",
 
     { 'OrangeLightning219/blink.cmp', branch = "v1", build = "cargo build --release", dev = false },
 

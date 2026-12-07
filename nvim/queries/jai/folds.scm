@@ -1,7 +1,6 @@
 (block) @fold
-(struct_or_union_block) @fold
-(enum_declaration) @fold
-(anonymous_enum_type) @fold
+(struct_body) @fold
+(enum_body) @fold
 
 ;(asm_statement) @fold
 ;(if_case_statement) @fold

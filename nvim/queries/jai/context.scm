@@ -1,8 +1,10 @@
-(procedure_declaration) @context
-(static_if_statement) @context
+(procedure) @context
 (if_statement) @context
-(else_clause) @context
+;(if_statement
+;    "else" @context.start
+;    alternative: (block) @context.final) @context
 (for_statement) @context
-(enum_declaration) @context
-(struct_declaration) @context
+(enum_type) @context
+(struct_type) @context
 (while_statement) @context
+

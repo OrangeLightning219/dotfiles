@@ -39,6 +39,7 @@ require('rose-pine').setup({
         ['@property'] = {fg = pallete.text},
         ['@module'] = {fg = pallete.foam},
         ['@function.method.call'] = {fg = pallete.rose},
+        ['@string.special'] = {fg = pallete.leaf},
         TelescopeMatching = {fg = pallete.gold},
         TelescopeNormal = {fg = pallete.text},
         StatusLineNC = {blend = 0},
@@ -149,9 +150,12 @@ vim.api.nvim_create_autocmd('User', { pattern = 'TSUpdate',
     callback = function()
         require('nvim-treesitter.parsers').jai = {
             install_info = {
-                url = "https://github.com/OrangeLightning219/tree-sitter-jai",
-                branch = "master",
+                -- url = "https://github.com/OrangeLightning219/tree-sitter-jai",
+                -- branch = "master",
                 -- branch = "less_broken",
+
+                url = "https://github.com/SogoCZE/tree-sitter-jai",
+                branch = "main",
             },
         }
 
@@ -181,44 +185,6 @@ require('nvim-treesitter').install({"c", "cpp", "c_sharp", "bash", "cmake", "css
 require("nvim-treesitter.config").setup({
     highlight = { enable = true, },
     indent = { enable = true },
-    textobjects = {
-        swap = {
-            enable = true,
-            swap_next = {
-                ["<leader>al"] = "@parameter.inner",
-            },
-            swap_previous = {
-                ["<leader>ah"] = "@parameter.inner",
-            },
-        },
-        move = {
-            enable = true,
-            set_jumps = true, -- whether to set jumps in the jumplist
-            goto_next_start = {
-                ["<leader>l"] = "@parameter.inner",
-            },
-            goto_next_end = {},
-            goto_previous_start = {
-                ["<leader>h"] = "@parameter.inner",
-            },
-            goto_previous_end = {},
-        },
-        select = {
-            enable = true,
-            lookahead = true,
-      
-            keymaps = {
-              -- You can use the capture groups defined in textobjects.scm
-              ["ia"] = "@parameter.inner",
-              ["aa"] = "@parameter.outer",
-            },
-            selection_modes = {
-              ['@parameter.inner'] = 'v',
-              ['@parameter.outer'] = 'v',
-            },
-            include_surrounding_whitespace = true,
-          },
-    },
 })
 
 require("vim.treesitter.query").set(
@@ -226,14 +192,6 @@ require("vim.treesitter.query").set(
 	"highlights",
 	"(fenced_code_block_delimiter) @punctuation.delimiter"
 )
-
-local ts_repeat_move = require "nvim-treesitter-textobjects.repeatable_move"
-vim.keymap.set({ "n", "x", "o" }, ";", ts_repeat_move.repeat_last_move_next)
-vim.keymap.set({ "n", "x", "o" }, ",", ts_repeat_move.repeat_last_move_previous)
-vim.keymap.set({ "n", "x", "o" }, "f", ts_repeat_move.builtin_f_expr, { expr = true })
-vim.keymap.set({ "n", "x", "o" }, "F", ts_repeat_move.builtin_F_expr, { expr = true })
-vim.keymap.set({ "n", "x", "o" }, "t", ts_repeat_move.builtin_t_expr, { expr = true })
-vim.keymap.set({ "n", "x", "o" }, "T", ts_repeat_move.builtin_T_expr, { expr = true })
 
 require("treesitter-context").setup({
     line_numbers = true,
