@@ -40,6 +40,8 @@ require('rose-pine').setup({
         ['@module'] = {fg = pallete.foam},
         ['@function.method.call'] = {fg = pallete.rose},
         ['@string.special'] = {fg = pallete.leaf},
+        ['@variable.special'] = {fg = pallete.love},
+        ['@named_argument'] = {fg = pallete.subtle},
         TelescopeMatching = {fg = pallete.gold},
         TelescopeNormal = {fg = pallete.text},
         StatusLineNC = {blend = 0},

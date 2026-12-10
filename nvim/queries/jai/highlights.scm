@@ -82,7 +82,7 @@
   (expression_statement (identifier) @constant))
 
 (member_expression member: (identifier) @property)
-(named_argument name: (identifier) @property)
+(named_argument name: (identifier) @named_argument)
 (named_literal_field name: (identifier) @property)
 (named_value name: (identifier) @property)
 (named_return name: (identifier) @variable.parameter)
@@ -91,7 +91,7 @@
 (backtick_identifier) @variable.special
 
 ((identifier) @variable.special
-  (#any-of? @variable.special "it" "it_index" "context" "temp"))
+  (#any-of? @variable.special "context" "temp"))
 
 (modifier name: (identifier) @keyword.modifier)
 
